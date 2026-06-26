@@ -8,9 +8,10 @@
     { domain = "*"; type = "hard"; item = "memlock"; value = "unlimited"; }
   ];
 
-  systemd.user.settings.Manager = {
-    DefaultLimitMEMLOCK = "infinity";
-  };
+  systemd.user.extraConfig = ''
+    DefaultLimitMEMLOCK=infinity
+  '';
+
 
   nixpkgs.config = {
     allowUnfree = true;

@@ -37,8 +37,6 @@ in
     libsForQt5.qtmultimedia
     libsForQt5.qtconnectivity
 
-    qt5.qtmultimedia
-    qt5.qtconnectivity
     qt6.qtdeclarative
     cmark-gfm
     

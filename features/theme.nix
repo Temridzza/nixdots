@@ -15,6 +15,9 @@
     qt6Packages.qtstyleplugin-kvantum# Kvantum Qt6
     catppuccin-kvantum      # Kvantum тема
     glib                    # База GTK
+    gsettings-desktop-schemas
+
+
   ];
 
   programs.dconf.enable = true;
