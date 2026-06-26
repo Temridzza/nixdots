@@ -21,4 +21,5 @@ with pkgs; [
   kdePackages.qtshadertools
   kdePackages.syntax-highlighting
   qt6.qtmultimedia
+  qt6.qt5compat
 ]
