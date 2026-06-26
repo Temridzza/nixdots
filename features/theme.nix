@@ -16,4 +16,23 @@
     catppuccin-kvantum      # Kvantum тема
     glib                    # База GTK
   ];
+
+  gtk = {
+    enable = true;
+
+    theme = {
+      name = "Adwaita";
+      package = pkgs.adwaita-gtk;
+    };
+
+    iconTheme = {
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
+    };
+
+    cursorTheme = {
+      name = "Bibata-Original-Classic";
+      package = pkgs.bibata-cursors;
+    };
+  };
 }
