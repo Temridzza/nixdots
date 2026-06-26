@@ -3,12 +3,13 @@
 {
   programs.hyprland = {
     enable = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+    # withUWSM = true;
+    # package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
   };
 
   programs.xwayland.enable = true;
 
-  xdg.portal.enable = true;
+  xdg.portal.enable = true; 
 
   environment.systemPackages = with pkgs; [
     wayland                       # Протокол отображения

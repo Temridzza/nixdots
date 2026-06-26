@@ -20,6 +20,4 @@
   
     # settings = { ... }; # если нужны дополнительные настройки
   };
-
-  programs.hyprland.enable = true;
 }

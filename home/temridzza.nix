@@ -31,7 +31,7 @@
       enable = true;
       xwayland.enable = true;
       configType = "hyprlang";
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      # package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
     };
 
     # 👉 Симлинк ~/.config/hypr → /etc/nixos/home/temridzza/hypr
@@ -87,12 +87,12 @@
     # =========================================================
     # 🚀 Zprofile — автозапуск Hyprland при логине
     # =========================================================
-    home.file.".zprofile".text = ''
-      # Запускать Hyprland только при логине в TTY
-      if [ -z "$WAYLAND_DISPLAY" ] && [ -z "$DISPLAY" ]; then
-        exec Hyprland
-      fi
-    '';    
+    # home.file.".zprofile".text = ''
+    #   # Запускать Hyprland только при логине в TTY
+    #   if [ -z "$WAYLAND_DISPLAY" ] && [ -z "$DISPLAY" ]; then
+    #     exec Hyprland
+    #   fi
+    # '';    
 
     # ------------------
     home.sessionPath = [

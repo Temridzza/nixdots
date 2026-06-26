@@ -5,24 +5,16 @@
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
-    gamescopeSession.enable = true;
+    # gamescopeSession.enable = true;
     package = pkgs.steam;
   };
 
   environment.systemPackages = with pkgs; [
-    steam
     gamescope # steam оболочка
     steam-run
   ];
 
   nixpkgs.config.allowUnfree = true;
-
-  security.wrappers.bwrap = {
-    source = "${pkgs.bubblewrap}/bin/bwrap";
-    owner = "root";
-    group = "root";
-    setuid = true;
-  };
 
   programs.gamemode = {
     enable = true;
