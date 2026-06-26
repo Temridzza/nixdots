@@ -8,9 +8,9 @@
     { domain = "*"; type = "hard"; item = "memlock"; value = "unlimited"; }
   ];
 
-  systemd.user.settings.Manager = {
-    DefaultLimitMEMLOCK = "infinity";
-  };
+  systemd.user.extraConfig = ''
+    DefaultLimitMEMLOCK=infinity
+  '';
 
   nixpkgs.config = {
     allowUnfree = true;
@@ -105,6 +105,7 @@
     p7zip
     wget
     unzip
+    file
 
     # --- Видео / Графика ---
     mesa        # OpenGL / Vulkan

@@ -2,6 +2,24 @@
 { pkgs, inputs, ... }:
 {
   home-manager.users.temridzza = { lib, pkgs, ... }: {
+
+    gtk = {
+      enable = true;
+
+      theme = {
+        name = "Adwaita";
+      };
+
+      iconTheme = {
+        name = "Adwaita";
+        package = pkgs.adwaita-icon-theme;
+      };
+
+      cursorTheme = {
+        name = "Bibata-Original-Classic";
+        package = pkgs.bibata-cursors;
+      };
+    };
        
     home.stateVersion = "24.05";
 
