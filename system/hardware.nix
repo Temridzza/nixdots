@@ -65,4 +65,6 @@
     pulse.enable = true;
     wireplumber.enable = true;
   };
+
+  hardware.xpadneo.enable = true;   # для DS4/DS5 по Bluetooth (иногда помогает)
 }

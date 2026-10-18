@@ -7,17 +7,23 @@
       enable = true;
 
       theme = {
-        name = "Adwaita";
+        name = "Flat-Remix-GTK-Blue-Dark";
+        package = pkgs.flat-remix-gtk;
       };
 
       iconTheme = {
-        name = "Adwaita";
-        package = pkgs.adwaita-icon-theme;
+        name = "Flat-Remix-Blue-Dark";
+        package = pkgs.flat-remix-icon-theme;
       };
 
       cursorTheme = {
         name = "Bibata-Original-Classic";
         package = pkgs.bibata-cursors;
+      };
+
+      gtk3.extraConfig = {
+        gtk-icon-theme-name = "Flat-Remix-Blue-Dark";
+        gtk-fallback-icon-theme = "Adwaita";
       };
     };
        
@@ -26,13 +32,6 @@
     # extraSpecialArgs = {
     #   inherit inputs;
     # };
-
-    wayland.windowManager.hyprland = {
-      enable = true;
-      xwayland.enable = true;
-      configType = "hyprlang";
-      # package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    };
 
     # 👉 Симлинк ~/.config/hypr → /etc/nixos/home/temridzza/hypr
     xdg.configFile."hypr".source = ./temridzza/hypr;
@@ -105,6 +104,14 @@
         #!/bin/sh
         exit 0
       '';
+    };
+
+    # для x2rayN - vpn client
+    home.file.".local/share/v2rayN/bin/xray/xray" = {
+      source = "${pkgs.xray}/bin/xray";
+    };
+    home.file.".local/share/v2rayN/bin/sing_box/sing-box" = {
+      source = "${pkgs.sing-box}/bin/sing-box";
     };
 
     programs.mpv = {

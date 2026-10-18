@@ -72,8 +72,11 @@
 
   environment.systemPackages = with pkgs; [
     iptables
-
     dig
+
+    v2rayn
+    xray
+    sing-box
   ];
   
   programs.firejail = {
