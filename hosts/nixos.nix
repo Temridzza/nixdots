@@ -18,6 +18,7 @@
     ../features/login.nix
     # ../features/docker.nix
     # ../features/tun2socks/default.nix
+    ../features/virtual.nix
 
     ../features/byDpi/default.nix
 
