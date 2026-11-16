@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!--
+  PolicyKit action for the INCY VPN client.
+
+  Installed at /usr/share/polkit-1/actions/cc.incy.vpn.policy by the
+  .deb / .rpm. Authorises a SINGLE binary path (`/usr/lib/incy/
+  incy-helper-linux.sh`) — the helper itself whitelists its
+  subcommands, so this policy covers start, stop, route-setup and
+  route-cleanup in one action.
+
+  `auth_admin_keep` means polkit prompts the user once per session
+  (~5 min cache) and then lets every subsequent invocation through
+  unchallenged. That matches what NetworkManager / wireguard-tools do
+  and gives us a friction-free disconnect → reconnect flow.
+
+  NB: keep `<vendor>` and the action ID stable across releases —
+  changing either invalidates the cached auth and re-prompts users.
+-->
+<policyconfig>
+
+  <vendor>INCY VPN</vendor>
+  <vendor_url>https://incy.cc</vendor_url>
+  <icon_name>incy-desktop</icon_name>
+
+  <action id="cc.incy.vpn.run-helper">
+    <description>Run INCY VPN privileged helper</description>
+    <description xml:lang="ru">Запустить системный модуль INCY VPN</description>
+    <message>INCY VPN needs administrative privileges to set up the TUN device and routing.</message>
+    <message xml:lang="ru">INCY VPN требует права администратора для настройки TUN-устройства и маршрутов.</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/incy/incy-helper-linux.sh</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+
+</policyconfig>

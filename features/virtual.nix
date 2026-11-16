@@ -9,7 +9,7 @@
     spice
     spice-gtk
     cdrkit
-  ]
+  ];
 
   # для virtualBox
   virtualisation.libvirtd.enable = true;
