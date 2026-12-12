@@ -106,6 +106,7 @@
     p7zip
     wget
     unzip
+    file
 
     # --- Видео / Графика ---
     mesa        # OpenGL / Vulkan

@@ -63,6 +63,8 @@
     443
 
     11434 #lmstudio
+
+    67
   ];
 
   networking.nat = {
@@ -72,8 +74,11 @@
 
   environment.systemPackages = with pkgs; [
     iptables
-
     dig
+
+    v2rayn
+    xray
+    sing-box
   ];
   
   programs.firejail = {

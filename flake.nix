@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    polymc.url = "github:PolyMC/PolyMC"; # клинет майнкарфт
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
@@ -10,10 +11,10 @@
     };
 
     # Фиксация версии
-    hyprland = {
-      url = "github:hyprwm/Hyprland/v0.52.1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # hyprland = {
+    #   url = "github:hyprwm/Hyprland/v0.52.1";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     # оболочка
     ambxst = {
@@ -24,6 +25,11 @@
     # модифицированная тема/скрипт для SDDM
     silentSDDM = {
       url = "github:uiriansan/SilentSDDM";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    amnezia-vpn = {
+      url = "github:terrentii/amnezia_vpn_nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -90,6 +96,14 @@
 
         inputs.ambxst.nixosModules.default
         inputs.silentSDDM.nixosModules.default
+
+        inputs.amnezia-vpn.nixosModules.default
+        {
+          programs.amnezia-vpn = {
+            enable = true;
+            linkWireguardTools = true;
+          };
+        }
       ];
 
       specialArgs = {

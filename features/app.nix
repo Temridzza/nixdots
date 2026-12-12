@@ -1,5 +1,5 @@
 # system/app.nix
-{ lib, pkgs, ... }:
+{ lib, pkgs, inputs, ... }:
 let
     firefoxFirejailProfile = pkgs.writeText "firefox-firejail.profile" ''
       private-tmp
@@ -51,9 +51,12 @@ in
     ags
 
     yandex-music
-    yandex-cloud
+    #yandex-cloud
 
-    lmstudio
+    #lmstudio
+
+    inputs.polymc.packages.${pkgs.system}.default # клиент майнкрафт
+    jdk8
   ];
   
 

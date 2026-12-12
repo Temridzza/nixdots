@@ -12,26 +12,17 @@
   };
 
   # =========================================================
-  # 🧰 Системные пакеты (с комментариями)
+  # 🧰 Системные пакеты
   # =========================================================
   environment.systemPackages = with pkgs; [
     # для LXQt
     lxqt.lxqt-session
     xinit
     xorgserver
-    openbox
-
-    # виртуализация с аппартаной поддержкой
-    # qemu
-    # virt-manager
-    # virt-viewer
-    # spice
-    # spice-gtk
-    # cdrkit
-    
-    
+    openbox   
 
     # privoxy  # перенаправление socks5 в http прокси для игр с поддержкой только http прокси (например, steam)
+    google-chrome
     
   ];
   # programs.dconf.enable = true;
@@ -46,8 +37,11 @@
   #   };
   # };
 
+<<<<<<< HEAD
   # для virt-manage
   # virtualisation.libvirtd.enable = true;
   # programs.virt-manager.enable = true;
+=======
+>>>>>>> main
   
 }
