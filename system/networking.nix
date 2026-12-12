@@ -63,6 +63,8 @@
     443
 
     11434 #lmstudio
+
+    67
   ];
 
   networking.nat = {

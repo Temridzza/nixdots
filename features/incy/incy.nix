@@ -8,8 +8,8 @@
       desktopName = "Incy";
       comment = "Incy VPN Client";
       exec = "/etc/nixos/features/incy/bin/incy";
-      icon = "network-vpn";
-      terminal = false;
+      icon = "/etc/nixos/features/incy/lib/incy.png";
+      
       categories = [
         "Network"
         "Utility"
@@ -24,7 +24,6 @@
       # ... возможно, здесь уже что-то есть ...
       xorg.libXext
       xorg.libX11
-      # Можно добавить другие библиотеки X11, если появятся новые ошибки:
       xorg.libXrender
       xorg.libXtst
       xorg.libXi

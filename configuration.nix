@@ -23,6 +23,7 @@
 
     # privoxy  # перенаправление socks5 в http прокси для игр с поддержкой только http прокси (например, steam)
     google-chrome
+    
   ];
 
   # services.privoxy = {

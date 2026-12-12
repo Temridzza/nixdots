@@ -27,6 +27,11 @@
       url = "github:uiriansan/SilentSDDM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    amnezia-vpn = {
+      url = "github:terrentii/amnezia_vpn_nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{
@@ -91,6 +96,14 @@
 
         inputs.ambxst.nixosModules.default
         inputs.silentSDDM.nixosModules.default
+
+        inputs.amnezia-vpn.nixosModules.default
+        {
+          programs.amnezia-vpn = {
+            enable = true;
+            linkWireguardTools = true;
+          };
+        }
       ];
 
       specialArgs = {
